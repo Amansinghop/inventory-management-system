@@ -26,7 +26,7 @@ public class Product {
     private String description;
     private BigDecimal unitPrice;
     private BigDecimal costPrice;
-    private int reorderLevel;
+    private Integer reorderLevel;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     @ManyToOne

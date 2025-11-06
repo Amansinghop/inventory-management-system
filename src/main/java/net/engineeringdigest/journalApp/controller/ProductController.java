@@ -31,19 +31,23 @@ public class ProductController {
         return productService.find(id).orElse(null);
     }
 
-/*
+
     @PutMapping("id/{id}")
-    public Product update(@PathVariable String id,@RequestBody Product newproduct){
-        Product oldProduct =productService.find(id).orElse(null);
-        if(oldProduct!=null){
-        oldProduct.setTitle(newproduct.getTitle()!=null && !newproduct.getTitle().equals("")? newproduct.getTitle() : oldProduct.getTitle());
-        oldProduct.setDiscription(newproduct.getDiscription()!=null&& !newproduct.getDiscription().equals("")? newproduct.getDiscription() : oldProduct.getDiscription());
-        productService.save(oldProduct);
+    public Product update(@PathVariable Long id,@RequestBody Product newentry){
+        Product oldentry =productService.find(id).orElse(null);
+        if(oldentry!=null){
+            oldentry.setName(newentry.getName()!=null&&!newentry.getName().equals("")? newentry.getName() : oldentry.getName());
+            oldentry.setDescription(newentry.getDescription()!=null&&!newentry.getDescription().equals("")? newentry.getDescription() : oldentry.getDescription());
+            oldentry.setUnitPrice(newentry.getUnitPrice()!=null?newentry.getUnitPrice():oldentry.getUnitPrice());
+            oldentry.setCostPrice(newentry.getCostPrice()!=null?newentry.getCostPrice():oldentry.getCostPrice());
+            oldentry.setSku(newentry.getSku()!=null&&!newentry.getSku().equals("")? newentry.getSku() : oldentry.getSku());
+            oldentry.setReorderLevel(newentry.getReorderLevel()!=null? newentry.getReorderLevel() : oldentry.getReorderLevel() );
+            productService.saveAll(oldentry);
         }
-        return oldProduct;
+        return oldentry;
     }
 
- */
+
 @DeleteMapping("id/{id}")
 public Boolean deleteById(@PathVariable Long id){
     productService.deletebyid(id);
