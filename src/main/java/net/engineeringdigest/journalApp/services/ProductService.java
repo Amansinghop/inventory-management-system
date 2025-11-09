@@ -21,8 +21,8 @@ public class ProductService{
     public void saveAll(Product product){
 
         productRepository.save(product);
-        Boolean exists =inventoryservice.findByProductId(product.getId()).isPresent();
-        if(!exists){
+        Boolean exists =inventoryservice.findByProductId(product.getId())==null;
+        if(exists){
 
             Inventory inventory = new Inventory() ;
             inventory.setProduct(product);

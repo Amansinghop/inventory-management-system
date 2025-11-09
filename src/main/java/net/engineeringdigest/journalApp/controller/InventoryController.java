@@ -24,7 +24,7 @@ public class InventoryController {
         return inventoryservice.findById(id);
     }
     @GetMapping("productid/{id}")
-    public Optional<Inventory> getByProductId(@PathVariable Long id){
+    public Inventory getByProductId(@PathVariable Long id){
         return inventoryservice.findByProductId(id);
     }
     @PostMapping

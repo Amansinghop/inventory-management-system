@@ -23,7 +23,7 @@ public class Inventoryservice {
     public Inventory findById(Long id){
         return inventoryRepository.findById(id).orElse(null);
     }
-    public Optional<Inventory> findByProductId(Long id){
+    public Inventory findByProductId(Long id){
         return inventoryRepository.findByProductId(id);
     }
     public void deleteById(Long id){
